@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IgualdadeApp — ODS 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <span class="logo">Igualdade<span>App</span></span>
+    <ul class="nav-links">
+      <li><a href="/" class="ativo">Home</a></li>
+      <li><a href="/sobre">Sobre</a></li>
+      <li><a href="/cadastro">Cadastro</a></li>
+      <li><a href="/lista">Projetos</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='/cadastro'">+ Novo Projeto</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-tag">ODS 10 — ONU 2030</div>
+    <h1 class="hero-title">Menos desigualdade.<br><em>Mais futuro.</em></h1>
+    <p class="hero-sub">Cadastre, gerencie e acompanhe projetos sociais que combatem a desigualdade no Brasil e no mundo.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="location.href='/cadastro'">Cadastrar projeto</button>
+      <button class="btn-ghost" onclick="location.href='/lista'">Ver projetos</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" id="totalProjetos">—</span>
+        <span class="stat-label">projetos cadastrados</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">170+</span>
+        <span class="stat-label">países monitorados</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">ODS 10</span>
+        <span class="stat-label">meta global ONU</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">✦</div>
+      <h3>Cadastre projetos</h3>
+      <p>Registre iniciativas com nome, valor, descrição e dados do fornecedor parceiro.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◈</div>
+      <h3>Gerencie tudo</h3>
+      <p>Visualize, edite e remova projetos com interface limpa e operações CRUD completas.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◉</div>
+      <h3>Dados em tempo real</h3>
+      <p>Índice Gini e dados de desigualdade de 170+ países via World Bank API.</p>
+    </div>
+  </section>
+
+  <script>
+    // Busca total de projetos do servidor para exibir na home
+    fetch('/projetos')
+      .then(r => r.json())
+      .then(dados => {
+        document.getElementById('totalProjetos').textContent = dados.length;
+      })
+      .catch(() => {
+        document.getElementById('totalProjetos').textContent = '0';
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos — IgualdadeApp</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <span class="logo">Igualdade<span>App</span></span>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/sobre">Sobre</a></li>
+      <li><a href="/cadastro">Cadastro</a></li>
+      <li><a href="/lista" class="ativo">Projetos</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='/cadastro'">+ Novo Projeto</button>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-tag">Base de dados</span>
+    <h1>Projetos Cadastrados</h1>
+    <p>Iniciativas registradas pela equipe para redução das desigualdades — ODS 10.</p>
+  </div>
+
+  <main>
+    <section class="lista-section" style="padding-top:40px;">
+      <div id="tabelaContainer">
+        <p style="color:rgba(255,255,255,0.5);">Carregando projetos...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="margin:0;">© 2026 IgualdadeApp — ODS 10 · Redução das Desigualdades</p>
+  </footer>
+
+  <script src="/js/projetos.js"></script>
+</body>
+</html>

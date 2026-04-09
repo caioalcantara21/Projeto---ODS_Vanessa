@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro — IgualdadeApp</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <span class="logo">Igualdade<span>App</span></span>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/sobre">Sobre</a></li>
+      <li><a href="/cadastro" class="ativo">Cadastro</a></li>
+      <li><a href="/lista">Projetos</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='/cadastro'">+ Novo Projeto</button>
+  </nav>
+
+  <!-- Cabeçalho da página -->
+  <div class="page-header">
+    <span class="page-tag">Novo registro</span>
+    <h1>Cadastrar Projeto Social</h1>
+    <p>Preencha os dados abaixo para registrar um projeto voltado à redução das desigualdades.</p>
+  </div>
+
+  <!-- Formulário de cadastro -->
+  <section class="form-section">
+    <div class="form-card">
+      <form id="formProjeto">
+
+        <div class="form-group">
+          <label for="nome">Nome do projeto</label>
+          <input type="text" id="nome" name="nome"
+            placeholder="Ex: Capacitação Digital para Jovens" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="valor">Valor (R$)</label>
+            <input type="number" id="valor" name="valor"
+              placeholder="0,00" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="fornecedor">Fornecedor / Parceiro</label>
+            <input type="text" id="fornecedor" name="fornecedor"
+              placeholder="Ex: ONG Esperança" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descricao">Descrição do projeto</label>
+          <textarea id="descricao" name="descricao"
+            placeholder="Descreva os objetivos e o impacto social esperado..." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email_fornecedor">E-mail do fornecedor</label>
+            <input type="email" id="email_fornecedor" name="email_fornecedor"
+              placeholder="contato@ong.org" required>
+          </div>
+          <div class="form-group">
+            <label for="telefone_fornecedor">Telefone do fornecedor</label>
+            <input type="text" id="telefone_fornecedor" name="telefone_fornecedor"
+              placeholder="(81) 99999-0000" required>
+          </div>
+        </div>
+
+        <!-- Mensagem de feedback -->
+        <div id="mensagem" class="mensagem"></div>
+
+        <!-- Botões -->
+        <div class="form-actions">
+          <button type="submit" class="botao" id="btnEnviar">Enviar Projeto</button>
+          <button type="reset" class="btn-outline">Limpar Campos</button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- Painel API World Bank -->
+  <section style="padding: 0 10% 60px;">
+    <div class="api-panel">
+      <h2><span class="api-dot"></span>Dados ao vivo | World Bank</h2>
+      <p>Índice Gini e pobreza por país — fonte: <a href="https://pip.worldbank.org/api" target="_blank">World Bank PIP API</a></p>
+
+      <div class="api-select-row">
+        <select id="paisSelect">
+          <option value="BRA">Brasil</option>
+          <option value="ARG">Argentina</option>
+          <option value="COL">Colômbia</option>
+          <option value="USA">Estados Unidos</option>
+          <option value="IND">Índia</option>
+          <option value="ZAF">África do Sul</option>
+          <option value="MEX">México</option>
+          <option value="PER">Peru</option>
+        </select>
+        <button type="button" class="botao" onclick="buscarDadosAPI()" style="padding:10px 22px;">Consultar</button>
+      </div>
+
+      <div id="api-resultado">
+        <p style="color:rgba(255,255,255,0.4);font-size:0.88rem;">Carregando dados...</p>
+      </div>
+
+      <p class="api-fonte">Gratuita · sem chave · +170 países</p>
+    </div>
+  </section>
+
+  <footer>
+    <p style="margin:0;">© 2026 IgualdadeApp — ODS 10 · Redução das Desigualdades</p>
+  </footer>
+
+  <script src="/js/cadastro.js"></script>
+  <script src="/js/api.js"></script>
+</body>
+</html>
